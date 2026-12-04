@@ -1,0 +1,973 @@
+/* ------------------------------------------------------------------
+   FYE mockup styles
+   Colors are BYU's public brand navy/royal. BYU's real sites use licensed
+   fonts loaded by the Brightspot theme; this mockup uses close system fallbacks.
+   On the real site the theme supplies ALL of this styling, so nothing in this
+   file gets ported. It only exists so the mockup looks right.
+   ------------------------------------------------------------------ */
+
+:root {
+  --byu-navy: #002e5d;
+  --byu-royal: #0062b8;
+  --byu-white: #ffffff;
+  --gray-50: #f6f7f9;
+  --gray-100: #eef0f3;
+  --gray-200: #d9dde3;
+  --gray-600: #545b66;
+  --text: #141414;
+  --max-width: 1200px;
+  --prose-width: 820px;
+  --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Georgia", "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--byu-white);
+  line-height: 1.6;
+}
+
+a { color: var(--byu-royal); }
+a:hover { color: var(--byu-navy); }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Mockup notice */
+.mockup-banner {
+  background: #fff4cc;
+  color: #5a4500;
+  font-size: 13px;
+  text-align: center;
+  padding: 6px 12px;
+}
+.mockup-banner a { color: #5a4500; font-weight: 600; }
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 12px; top: 12px; background: var(--byu-white); padding: 8px 12px; z-index: 10; }
+
+/* ---------- Header ---------- */
+.site-header { background: var(--byu-white); border-bottom: 1px solid var(--gray-200); }
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+}
+
+.byu-logo { text-decoration: none; display: flex; align-items: center; }
+.byu-logo-mark {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: var(--byu-navy);
+}
+.header-divider { width: 1px; height: 36px; background: var(--gray-200); }
+.site-name { font-size: 20px; color: var(--byu-navy); text-decoration: none; font-weight: 500; }
+.header-actions { margin-left: auto; display: flex; gap: 4px; }
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: var(--byu-navy);
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--gray-50); }
+
+.site-nav { background: var(--byu-navy); }
+.site-nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 24px;
+  max-width: var(--max-width);
+  display: flex;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  display: block;
+  color: var(--byu-white);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 12px 14px;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { background: var(--byu-royal); }
+.menu-toggle { display: none; }
+
+/* ---------- Page intro ---------- */
+.page-intro { padding: 48px 0 8px; }
+.breadcrumb { font-size: 14px; color: var(--gray-600); margin-bottom: 14px; }
+.breadcrumb a { color: var(--gray-600); }
+.page-intro h1 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  color: var(--byu-navy);
+  font-size: 44px;
+  line-height: 1.15;
+  margin: 0 0 18px;
+}
+.page-intro .lede {
+  max-width: var(--prose-width);
+  font-size: 20px;
+  color: var(--byu-navy);
+  margin: 0 0 8px;
+}
+
+/* ---------- Modules ---------- */
+.page-body { padding-top: 16px; padding-bottom: 72px; }
+.module { margin: 0 0 32px; }
+.rich-text, .callout, .accordion, .image-module { max-width: var(--prose-width); }
+
+/* Rich text */
+.rich-text > :first-child { margin-top: 0; }
+.rich-text h2 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 30px;
+  color: var(--byu-navy);
+  margin: 40px 0 12px;
+  line-height: 1.2;
+}
+.rich-text h3 { font-size: 20px; color: var(--byu-navy); margin: 28px 0 8px; }
+.rich-text p, .rich-text li { font-size: 17px; }
+.rich-text ul, .rich-text ol { padding-left: 24px; }
+.rich-text li { margin: 4px 0; }
+.rich-text blockquote {
+  margin: 20px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 4px solid var(--byu-royal);
+  color: var(--gray-600);
+  font-style: italic;
+}
+.rich-text img { max-width: 100%; height: auto; }
+.rich-text code { background: var(--gray-100); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+.rich-text pre { background: var(--gray-100); padding: 14px 16px; overflow-x: auto; border-radius: 4px; }
+.rich-text pre code { background: none; padding: 0; }
+.rich-text hr { border: 0; border-top: 1px solid var(--gray-200); margin: 32px 0; }
+
+/* Tables */
+.rich-text table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 16px; }
+.rich-text th, .rich-text td { border: 1px solid var(--gray-200); padding: 10px 12px; text-align: left; vertical-align: top; }
+.rich-text th { background: var(--gray-50); color: var(--byu-navy); }
+
+/* Checklists */
+.rich-text ul:has(> li > .task-check),
+.rich-text ul:has(> li > p > .task-check) { list-style: none; padding-left: 4px; }
+.rich-text li:has(> .task-check),
+.rich-text li:has(> p > .task-check) {
+  display: block;
+  padding: 10px 12px;
+  margin: 6px 0;
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+}
+.task-check {
+  width: 18px;
+  height: 18px;
+  margin: 0 10px 0 0;
+  vertical-align: -3px;
+  accent-color: var(--byu-royal);
+  cursor: pointer;
+}
+li:has(> .task-check:checked) { background: var(--gray-50); color: var(--gray-600); }
+
+/* Buttons: [text](url "button") */
+a.btn {
+  display: inline-block;
+  background: var(--byu-royal);
+  color: var(--byu-white);
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 4px 0;
+}
+a.btn:hover { background: var(--byu-navy); color: var(--byu-white); }
+
+/* Image module */
+.image-module img { width: 100%; height: auto; display: block; }
+.image-module figcaption { font-size: 14px; color: var(--gray-600); margin-top: 8px; }
+
+/* Callout */
+.callout {
+  background: #eaf2fb;
+  border-left: 5px solid var(--byu-royal);
+  padding: 18px 22px;
+}
+.callout-title { font-weight: 700; color: var(--byu-navy); margin: 0 0 6px; }
+.callout > p:last-child { margin-bottom: 0; }
+.callout p { margin: 0 0 8px; }
+
+/* Accordion */
+.accordion { border-top: 1px solid var(--gray-200); }
+.accordion details { border-bottom: 1px solid var(--gray-200); }
+.accordion summary {
+  cursor: pointer;
+  padding: 16px 4px;
+  font-weight: 600;
+  color: var(--byu-navy);
+  font-size: 17px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--byu-royal); }
+.accordion details[open] summary::after { content: "−"; }
+.accordion-body { padding: 0 4px 16px; }
+.accordion-body > :first-child { margin-top: 0; }
+
+/* Promo cards */
+.promo-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.promo-card {
+  background: var(--byu-white);
+  border: 1px solid var(--gray-200);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.promo-card:hover { box-shadow: 0 6px 18px rgba(0, 46, 93, 0.14); transform: translateY(-2px); }
+.promo-link { display: block; text-decoration: none; color: inherit; height: 100%; }
+.promo-media { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.promo-media-empty { background: linear-gradient(135deg, var(--byu-navy), var(--byu-royal)); }
+.promo-body { padding: 20px 22px 24px; }
+.promo-title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--byu-royal);
+  margin: 0 0 8px;
+}
+.promo-card:hover .promo-title { text-decoration: underline; }
+.promo-body p { margin: 0; color: var(--gray-600); font-size: 15px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--gray-50); border-top: 1px solid var(--gray-200); }
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+.footer-col h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--byu-navy);
+  margin: 0 0 12px;
+}
+.footer-col p, .footer-col li { font-size: 15px; margin: 0 0 10px; }
+.footer-col ul { list-style: none; margin: 0; padding: 0; }
+.footer-university { background: var(--byu-navy); color: var(--byu-white); padding: 28px 0; font-size: 13px; }
+.footer-university p { margin: 6px 0 0; }
+.footer-university a { color: var(--byu-white); }
+.footer-wordmark { font-family: var(--font-head); font-size: 22px; text-decoration: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .promo-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-columns { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .menu-toggle { display: flex; }
+  .site-nav { display: none; }
+  .site-nav.open { display: block; }
+  .site-nav ul { flex-direction: column; padding: 0; }
+  .site-name { font-size: 16px; }
+  .menu-label { display: none; }
+  .page-intro h1 { font-size: 32px; }
+  .promo-grid { grid-template-columns: 1fr; }
+  .footer-columns { grid-template-columns: 1fr; }
+  .rich-text table { display: block; overflow-x: auto; }
+}
+
+/* ==========================================================
+   Roadmap: timeline hub, phase pages, BYU-style task lists
+   ========================================================== */
+
+/* Compact link cards (the two boxes above the roadmap) */
+.promo-compact { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.compact-card {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center;
+  padding: 18px 22px; border: 1px solid var(--gray-200); border-left: 5px solid var(--byu-royal);
+  text-decoration: none; color: inherit; background: var(--byu-white); height: 100%;
+}
+.compact-card:hover { box-shadow: 0 6px 18px rgba(0, 46, 93, 0.12); }
+.compact-title { font-family: var(--font-head); font-size: 21px; color: var(--byu-navy); }
+.compact-text { grid-column: 1; font-size: 15px; color: var(--gray-600); }
+.compact-arrow { grid-column: 2; grid-row: 1 / span 2; font-size: 22px; color: var(--byu-royal); }
+
+/* Roadmap zigzag timeline */
+.roadmap { list-style: none; padding: 8px 0; margin: 8px 0 48px; position: relative; max-width: 980px; }
+.roadmap::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px;
+  background: linear-gradient(var(--byu-navy), var(--byu-royal)); border-radius: 2px;
+}
+.roadmap-item { position: relative; width: 50%; padding: 0 44px 34px 0; }
+.roadmap-item.roadmap-right { margin-left: 50%; padding: 0 0 34px 44px; }
+.roadmap-node {
+  position: absolute; top: 18px; right: -22px; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--byu-navy); color: #fff; font-weight: 700; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; border: 4px solid #fff; box-shadow: 0 0 0 2px var(--byu-navy); z-index: 1;
+}
+.roadmap-right .roadmap-node { right: auto; left: -22px; }
+.roadmap-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; background: #fff;
+  border: 1px solid var(--gray-200); text-decoration: none; color: inherit; position: relative;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.roadmap-card::after {
+  content: ""; position: absolute; top: 30px; right: -10px; width: 18px; height: 18px; background: #fff;
+  border-top: 1px solid var(--gray-200); border-right: 1px solid var(--gray-200); transform: rotate(45deg);
+}
+.roadmap-right .roadmap-card::after { right: auto; left: -10px; transform: rotate(-135deg); }
+.roadmap-card:hover { box-shadow: 0 8px 22px rgba(0, 46, 93, 0.14); transform: translateY(-2px); }
+.roadmap-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--byu-royal); }
+.roadmap-title { font-family: var(--font-head); font-size: 24px; color: var(--byu-navy); line-height: 1.2; }
+.roadmap-text { font-size: 15px; color: var(--gray-600); }
+.roadmap-meta { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--byu-royal); margin-top: 4px; }
+.roadmap-card.is-complete { border-color: #9fd3b4; }
+.roadmap-card.is-complete .roadmap-progress { color: #2e7d4f; }
+
+/* Phase page shell: side menu + main column */
+.phase-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; padding-top: 12px; padding-bottom: 72px; }
+.phase-nav { position: sticky; top: 20px; align-self: start; font-size: 15px; }
+.phase-nav-home { display: inline-block; font-size: 14px; color: var(--gray-600); margin-bottom: 12px; }
+.phase-nav ol, .phase-nav ul { list-style: none; margin: 0; padding: 0; }
+.phase-nav ol { border: 1px solid var(--gray-200); }
+.phase-nav ol li + li { border-top: 1px solid var(--gray-200); }
+.phase-nav a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; color: var(--byu-navy); }
+.phase-nav a:hover { background: var(--gray-50); }
+.phase-nav a[aria-current="page"] { background: var(--byu-navy); color: #fff; }
+.phase-nav-num {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+}
+.phase-nav-extra { border-style: dashed; }
+.phase-nav-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--gray-600); margin: 18px 0 6px; }
+.phase-nav ul a { padding: 8px 4px; }
+
+.phase-hero { margin: 0 0 28px; }
+.phase-hero img { width: 100%; aspect-ratio: 16 / 6; object-fit: cover; display: block; }
+
+.phase-progress { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: var(--gray-600); margin: 10px 0 0; }
+.phase-progress:empty { display: none; }
+.pp-bar { width: 180px; height: 8px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
+.pp-bar span { display: block; height: 100%; background: var(--byu-royal); transition: width 0.2s ease; }
+
+/* Topic tiles */
+.cat-section { margin: 0 0 36px; }
+.cat-heading { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--gray-600); margin: 0 0 10px; }
+.cat-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cat-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; min-height: 76px;
+  border: 1px solid var(--gray-200); background: #fff; font: inherit; text-align: left; cursor: pointer; color: var(--byu-navy);
+  border-top: 4px solid var(--cat, var(--byu-navy));
+}
+.cat-tile:hover { background: var(--gray-50); }
+.cat-tile[aria-pressed="true"] { background: var(--byu-navy); color: #fff; border-color: var(--byu-navy); border-top-color: var(--cat, var(--byu-navy)); }
+.cat-label { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.cat-count { font-size: 13px; opacity: 0.75; }
+
+/* Category colors (tiles + chips) */
+.cat-money { --cat: #2e7d4f; } .cat-scholarships { --cat: #5f9e3a; } .cat-classes { --cat: #0062b8; }
+.cat-advisement { --cat: #7a4fa3; } .cat-major { --cat: #b0461f; } .cat-connect { --cat: #c2185b; }
+.cat-wellness { --cat: #00838f; } .cat-jobs { --cat: #8d6e00; } .cat-accounts { --cat: #546e7a; }
+.cat-graduation { --cat: #002e5d; } .cat-housing { --cat: #6d4c41; }
+
+/* BYU-style task timeline */
+.task-group { max-width: none; margin-bottom: 44px; }
+.task-group-title {
+  font-family: var(--font-head); font-weight: 400; font-size: 26px; color: var(--byu-navy);
+  margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--byu-navy); text-transform: uppercase; letter-spacing: 0.03em; font-size: 20px;
+}
+.task-timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.task-timeline::before { content: ""; position: absolute; left: 50%; top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--gray-200); }
+.task { display: grid; grid-template-columns: 1fr 28px 1fr; align-items: start; margin-bottom: 18px; }
+.task[hidden] { display: none; }
+.task-when { grid-column: 3; grid-row: 1; padding: 16px 0 0 14px; font-size: 14px; font-weight: 600; color: var(--byu-royal); }
+.task-card { grid-column: 1; grid-row: 1; }
+.task-dot { grid-column: 2; grid-row: 1; justify-self: center; margin-top: 18px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--byu-royal); position: relative; z-index: 1; }
+.task-alt .task-when { grid-column: 1; text-align: right; padding: 16px 14px 0 0; }
+.task-alt .task-card { grid-column: 3; }
+.task-when-inline { display: none; }
+
+.task-card { background: #fff; border: 1px solid var(--gray-200); padding: 14px 16px 16px; }
+.task-card:has(.task-check:checked) { background: var(--gray-50); }
+.task-card:has(.task-check:checked) .task-title { text-decoration: line-through; color: var(--gray-600); }
+.task:has(.task-check:checked) .task-dot { background: var(--byu-royal); }
+.task-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.task-label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-weight: 700; color: var(--byu-navy); font-size: 16px; line-height: 1.35; }
+.task-label .task-check { margin: 1px 2px 0 0; flex: none; }
+.task-num { color: var(--byu-royal); min-width: 1.4em; }
+.task-chip { flex: none; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: var(--cat, var(--byu-navy)); border: 1px solid var(--cat, var(--byu-navy)); white-space: nowrap; }
+.task-text { margin: 8px 0 0 54px; font-size: 15px; color: #333; }
+.task-links { list-style: none; padding: 0; margin: 10px 0 0 54px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.task-links a { font-size: 14px; font-weight: 600; }
+.task-links li::after { content: ""; }
+
+/* Prev / next */
+.phase-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--gray-200); }
+.phase-pager a { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border: 1px solid var(--gray-200); text-decoration: none; color: var(--byu-navy); font-family: var(--font-head); font-size: 19px; }
+.phase-pager a span { font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--byu-royal); }
+.phase-pager a:hover { background: var(--gray-50); }
+.pager-next { text-align: right; grid-column: 2; }
+
+@media (max-width: 900px) {
+  .phase-layout { grid-template-columns: 1fr; gap: 20px; }
+  .phase-nav { position: static; }
+  .phase-nav ol { display: flex; overflow-x: auto; border: 0; gap: 8px; }
+  .phase-nav ol li + li { border-top: 0; }
+  .phase-nav ol a { border: 1px solid var(--gray-200); white-space: nowrap; padding: 8px 12px; }
+  .phase-nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+}
+
+@media (max-width: 720px) {
+  .roadmap::before { left: 22px; }
+  .roadmap-item, .roadmap-item.roadmap-right { width: auto; margin-left: 0; padding: 0 0 24px 62px; }
+  .roadmap-node, .roadmap-right .roadmap-node { left: 0; right: auto; }
+  .roadmap-card::after, .roadmap-right .roadmap-card::after { left: -10px; right: auto; transform: rotate(-135deg); }
+
+  .task-timeline::before { left: 7px; }
+  .task, .task-alt { grid-template-columns: 16px 1fr; gap: 0 14px; }
+  .task-dot, .task-alt .task-dot { grid-column: 1; }
+  .task-card, .task-alt .task-card { grid-column: 2; }
+  .task-when, .task-alt .task-when { display: none; }
+  .task-when-inline { display: block; margin: 4px 0 0 54px; font-size: 13px; font-weight: 600; color: var(--byu-royal); }
+  .task-text, .task-links { margin-left: 0; }
+  .task-when-inline { margin-left: 0; }
+  .task-head { flex-direction: column; }
+  .phase-pager { grid-template-columns: 1fr; }
+  .pager-next { grid-column: 1; }
+}
+
+/* Keep the scrolling step menu from widening the page on small screens */
+.phase-layout > * { min-width: 0; }
+@media (max-width: 900px) {
+  .phase-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .phase-hero img { aspect-ratio: 16 / 8; }
+  .cat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ==========================================================
+   v2 step pages: topic tabs, step bar, tree + panel
+   ========================================================== */
+
+/* Topic tabs under the site header */
+.topic-bar { background: #fff; border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0, 46, 93, 0.06); }
+.topic-bar-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 14px; }
+.topic-bar-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-600); flex: none; }
+.topic-tabs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+.topic-tabs > li { position: relative; }
+.topic-tab {
+  font: inherit; font-size: 14px; color: var(--byu-navy); background: none; border: 0; cursor: pointer;
+  padding: 13px 12px 11px; border-bottom: 3px solid transparent; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.topic-tab:hover { background: var(--gray-50); }
+.topic-tab.is-active { border-bottom-color: var(--cat, var(--byu-royal)); font-weight: 600; }
+.topic-tab[aria-expanded="true"] { background: var(--gray-50); border-bottom-color: var(--cat, var(--byu-royal)); }
+.topic-count { font-size: 12px; background: var(--gray-100); color: var(--gray-600); border-radius: 999px; padding: 0 7px; }
+.topic-caret { font-size: 11px; color: var(--gray-600); }
+.topic-menu {
+  position: absolute; top: 100%; left: 0; min-width: 320px; max-width: 400px; background: #fff;
+  border: 1px solid var(--gray-200); border-top: 3px solid var(--cat, var(--byu-royal)); box-shadow: 0 10px 28px rgba(0, 46, 93, 0.16); z-index: 30; padding: 8px;
+}
+.topic-has-menu:nth-last-child(-n+3) .topic-menu { left: auto; right: 0; }
+.topic-menu ul { list-style: none; margin: 0; padding: 0; }
+.topic-filter { width: 100%; text-align: left; font: inherit; font-size: 13px; font-weight: 600; color: var(--byu-royal); background: var(--gray-50); border: 0; padding: 9px 10px; cursor: pointer; margin-bottom: 4px; }
+.topic-filter:hover { background: var(--gray-100); }
+.topic-item { width: 100%; display: grid; grid-template-columns: 28px 1fr; gap: 0 6px; text-align: left; font: inherit; background: none; border: 0; padding: 8px 10px; cursor: pointer; color: var(--byu-navy); }
+.topic-item:hover { background: var(--gray-50); }
+.topic-item-num { font-weight: 700; color: var(--byu-royal); font-size: 14px; }
+.topic-item-title { font-size: 14px; font-weight: 600; }
+.topic-item-when { grid-column: 2; font-size: 12px; color: var(--gray-600); }
+
+/* Horizontal step bar */
+.stepbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; padding: 8px 0 22px; border-bottom: 1px solid var(--gray-200); margin-bottom: 28px; }
+.stepbar-home { font-size: 14px; color: var(--gray-600); }
+.stepbar-steps { list-style: none; margin: 0; padding: 0; display: flex; counter-reset: none; }
+.stepbar-steps li { display: flex; align-items: center; }
+.stepbar-steps li + li::before { content: ""; width: 18px; height: 2px; background: var(--gray-200); }
+.stepbar a { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 999px; text-decoration: none; color: var(--byu-navy); font-size: 14px; }
+.stepbar a:hover { background: var(--gray-50); }
+.stepbar-num { width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
+.stepbar a[aria-current="page"] { background: var(--byu-navy); color: #fff; }
+.stepbar-steps a:not([aria-current="page"]) .stepbar-label { display: none; }
+.stepbar-extras { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 6px; }
+.stepbar-extras .stepbar-num { border-style: dashed; }
+
+/* Two columns: tree left, content right */
+.rm-layout { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 40px; padding-bottom: 72px; align-items: start; }
+.rm-main { position: sticky; top: 64px; }
+
+/* Tree: [timing] [line + dot] [leaf] */
+.rm-tree { --when-w: 118px; position: relative; }
+.tree-branch { position: relative; margin-bottom: 8px; }
+.tree-branch[hidden], .leaf[hidden] { display: none; }
+.tree-branch-title {
+  display: grid; grid-template-columns: var(--when-w) 24px 1fr; align-items: center; margin: 0; padding: 10px 0 6px;
+  font-family: var(--font-head); font-size: 19px; color: var(--byu-navy);
+}
+.tree-branch-title::before { content: ""; }
+.tree-branch-dot { width: 22px; height: 22px; border-radius: 4px; background: var(--byu-navy); justify-self: center; margin-right: 10px; grid-column: 2; }
+.tree-branch-title { grid-template-columns: var(--when-w) 24px 1fr; }
+.tree-branch-title > :last-child { grid-column: 3; }
+.tree-leaves { list-style: none; margin: 0; padding: 0; position: relative; }
+.rm-tree::before { content: ""; position: absolute; top: 20px; bottom: 16px; left: calc(var(--when-w) + 11px); width: 2px; background: var(--gray-200); }
+.leaf { display: grid; grid-template-columns: var(--when-w) 24px 1fr; align-items: start; position: relative; }
+.leaf-when { font-size: 12.5px; font-weight: 600; color: var(--byu-royal); text-align: right; padding: 9px 10px 0 0; line-height: 1.3; }
+.leaf-dot { justify-self: center; margin-top: 12px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2.5px solid var(--byu-royal); position: relative; z-index: 1; transition: transform 0.12s ease; }
+.leaf-btn {
+  font: inherit; text-align: left; background: none; border: 1px solid transparent; cursor: pointer; color: var(--byu-navy);
+  padding: 6px 10px; margin: 2px 0; font-size: 15px; line-height: 1.35; border-radius: 3px; position: relative;
+}
+.leaf-btn:hover { background: var(--gray-50); }
+.leaf-num { color: var(--byu-royal); font-weight: 700; }
+.leaf.is-current .leaf-btn { background: var(--byu-navy); color: #fff; }
+.leaf.is-current .leaf-num { color: #9fc3ea; }
+.leaf.is-current .leaf-dot { transform: scale(1.35); background: var(--byu-royal); }
+.leaf.is-current .leaf-btn::after {
+  content: ""; position: absolute; right: -9px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-left-color: var(--byu-navy); border-right: 0;
+}
+.leaf.is-done .leaf-dot { background: var(--byu-royal); }
+.leaf.is-done .leaf-title { text-decoration: line-through; opacity: 0.7; }
+
+/* Panel */
+.rm-panels { margin-bottom: 28px; }
+.task-panel { background: #fff; border: 1px solid var(--gray-200); border-top: 5px solid var(--cat, var(--byu-navy)); padding: 28px 32px 24px; }
+.task-panel[hidden] { display: none; }
+.panel-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-600); margin: 0 0 8px; }
+.panel-title { font-family: var(--font-head); font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--byu-navy); margin: 0 0 12px; outline: none; }
+.panel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; }
+.panel-when { font-size: 14px; font-weight: 700; color: #fff; background: var(--byu-royal); padding: 3px 10px; border-radius: 3px; }
+.panel-text { font-size: 17px; margin: 0 0 18px; max-width: 640px; }
+.panel-links { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-direction: column; gap: 8px; }
+.panel-links a {
+  display: flex; justify-content: space-between; align-items: center; max-width: 520px; padding: 11px 14px;
+  border: 1px solid var(--gray-200); text-decoration: none; font-weight: 600; color: var(--byu-royal);
+}
+.panel-links a:hover { background: var(--gray-50); border-color: var(--byu-royal); }
+.panel-done { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--byu-navy); padding: 10px 14px; background: var(--gray-50); cursor: pointer; }
+.panel-done .task-check { margin: 0; }
+.panel-done:has(.task-check:checked) { background: #e6f4ec; color: #2e7d4f; }
+.panel-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--gray-200); }
+.panel-nav button { font: inherit; font-size: 14px; color: var(--byu-royal); background: none; border: 0; cursor: pointer; padding: 4px 0; text-align: left; max-width: 48%; }
+.panel-next { text-align: right !important; margin-left: auto; }
+.panel-nav button:hover { text-decoration: underline; }
+.rm-main .phase-hero img { aspect-ratio: 16 / 5; }
+.rm-main .module { max-width: none; }
+
+@media (max-width: 1000px) {
+  .rm-layout { grid-template-columns: minmax(270px, 340px) minmax(0, 1fr); gap: 28px; }
+  .rm-tree { --when-w: 96px; }
+}
+
+@media (max-width: 820px) {
+  .topic-bar-inner { padding: 0 12px; }
+  .topic-bar-label { display: none; }
+  .topic-tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .topic-tabs > li { position: static; }
+  .topic-menu { left: 12px !important; right: 12px !important; min-width: 0; max-width: none; }
+  .topic-bar-inner { position: relative; }
+  .stepbar-steps { overflow-x: auto; }
+  .stepbar-extras { margin-left: 0; }
+  .rm-layout { grid-template-columns: minmax(0, 1fr); }
+  .rm-main { position: static; }
+  .rm-tree { --when-w: 84px; }
+  .leaf .task-panel { grid-column: 1 / -1; margin: 6px 0 14px; padding: 20px 18px; }
+  .leaf.is-current .leaf-btn::after { display: none; }
+  .panel-title { font-size: 26px; }
+}
+
+/* fixes: branch labels sit on the line; single-row scrolling topic tabs */
+.tree-branch-title { display: grid; grid-template-columns: var(--when-w) 24px 1fr; align-items: center; }
+.tree-branch-title::before { content: none; }
+.tree-branch-dot { grid-column: 2; margin: 0; width: 18px; height: 18px; border-radius: 3px; position: relative; z-index: 1; }
+.tree-branch-label { grid-column: 3; padding-left: 10px; line-height: 1.2; }
+.topic-bar-inner { position: relative; }
+.topic-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; min-width: 0; }
+.topic-tabs > li { position: static; flex: none; }
+.topic-tab { padding: 13px 10px 11px; }
+.topic-menu { left: 0; right: auto !important; }
+@media (max-width: 820px) { .topic-menu { left: 8px; width: calc(100% - 16px); } }
+/* tighter tabs so all topics fit on one row on desktop */
+.topic-bar-inner { gap: 6px; }
+.topic-tab { padding: 13px 8px 11px; gap: 5px; font-size: 13.5px; }
+.topic-count { padding: 0 6px; font-size: 11px; }
+.topic-caret { font-size: 10px; }
+
+/* ==========================================================
+   v3: BYU Enrollment Services checklist look
+   ========================================================== */
+:root { --byu-link: #1d55c4; --pill-bg: #fffbea; --pill-border: #f4c542; --check-border: #8a8f96; }
+
+/* Shared checkbox: rounded square with a faint check, navy when done */
+.byu-check {
+  appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0; cursor: pointer;
+  border: 1.5px solid var(--check-border); border-radius: 5px; background: #fff; position: relative;
+}
+.byu-check::after {
+  content: ""; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px;
+  border: solid #d7dadf; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.byu-check:hover { border-color: var(--byu-navy); }
+.byu-check:checked { background: var(--byu-navy); border-color: var(--byu-navy); }
+.byu-check:checked::after { border-color: #fff; }
+.byu-check:focus-visible { outline: 3px solid var(--pill-border); outline-offset: 2px; }
+
+/* Left column: compact checklist rows */
+.rm-tree::before { content: none; }
+.rm-tree { border-right: 1px solid var(--gray-200); padding-right: 20px; }
+.tree-branch { margin-bottom: 18px; }
+.tree-branch-title {
+  display: block; font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--byu-navy); margin: 0 0 6px; padding: 0 0 6px; border-bottom: 1px solid var(--gray-200);
+}
+.leaf { display: flex; align-items: center; gap: 12px; padding: 3px 0; grid-template-columns: none; }
+.leaf .byu-check { width: 22px; height: 22px; }
+.leaf .byu-check::after { left: 7px; top: 3px; width: 5px; height: 10px; }
+.leaf-btn {
+  flex: 1; min-width: 0; margin: 0; padding: 7px 10px; border: 0; border-radius: 4px; background: none; cursor: pointer; text-align: left;
+  font: inherit; font-size: 15px; font-weight: 700; color: var(--byu-link); line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.leaf-btn:hover { background: var(--gray-50); text-decoration: underline; }
+.leaf.is-current .leaf-btn { background: #eaf1fc; color: var(--byu-navy); box-shadow: inset 3px 0 0 var(--byu-link); }
+.leaf.is-current .leaf-btn::after { content: none; }
+.leaf.is-done .leaf-btn { color: var(--gray-600); font-weight: 600; text-decoration: line-through; }
+.leaf.is-done .leaf-title { text-decoration: none; opacity: 1; }
+
+/* Main panel: same look as an expanded BYU checklist item */
+.task-panel { border: 0; border-top: 0; padding: 4px 0 0; background: none; }
+.panel-eyebrow { margin-left: 44px; }
+.panel-head { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 10px; }
+.panel-head .byu-check { margin-top: 4px; }
+.panel-title { font-family: var(--font-body); font-weight: 700; font-size: 26px; color: var(--byu-link); margin: 0; line-height: 1.25; }
+.panel-meta, .panel-text, .panel-links, .panel-nav { margin-left: 44px; }
+.panel-meta { margin-bottom: 14px; }
+.panel-when { background: none; color: var(--byu-navy); padding: 0; font-size: 14px; border-radius: 0; }
+.panel-when::before { content: "When: "; font-weight: 400; color: var(--gray-600); }
+.panel-text { color: #5f6368; font-size: 19px; line-height: 1.75; max-width: 680px; }
+.panel-links { flex-direction: row; flex-wrap: wrap; gap: 12px 14px; }
+.byu-pill {
+  display: inline-flex !important; align-items: center; gap: 22px; padding: 8px 8px 8px 22px !important; max-width: none !important;
+  background: var(--pill-bg); border: 1.5px solid var(--pill-border) !important; border-radius: 999px;
+  color: var(--byu-link) !important; font-weight: 500 !important; font-size: 17px; text-decoration: none;
+}
+.byu-pill:hover { background: #fff3c4 !important; }
+.byu-pill-arrow {
+  width: 26px; height: 26px; border-radius: 50%; background: #0b1f3f; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;
+}
+.panel-head:has(.task-check:checked) .panel-title { color: var(--gray-600); }
+.task-chip { font-size: 11px; }
+
+@media (max-width: 820px) {
+  .rm-tree { border-right: 0; padding-right: 0; }
+  .leaf { flex-wrap: wrap; }
+  .leaf .task-panel { flex-basis: 100%; margin: 6px 0 14px; padding: 16px 0 8px; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+  .panel-eyebrow, .panel-meta, .panel-text, .panel-links, .panel-nav { margin-left: 0; }
+  .panel-title { font-size: 22px; }
+  .panel-text { font-size: 17px; }
+  .leaf-btn { white-space: normal; }
+}
+
+/* ==========================================================
+   v3 roadmap hub: step + timeframe left, title + summary right
+   ========================================================== */
+.roadmap-list { list-style: none; margin: 12px 0 44px; padding: 0; max-width: 940px; border-top: 1px solid var(--gray-200); position: relative; }
+.rl-item { position: relative; border-bottom: 1px solid var(--gray-200); }
+/* line connecting the step circles */
+.rl-item:not(:last-child)::after {
+  content: ""; position: absolute; left: 21px; top: 62px; bottom: -22px; width: 2px; background: var(--gray-200); z-index: 0;
+}
+.rl-row {
+  display: grid; grid-template-columns: 230px minmax(0, 1fr) 40px; gap: 24px; align-items: center;
+  padding: 22px 12px 22px 0; text-decoration: none; color: inherit;
+}
+.rl-row:hover { background: var(--gray-50); }
+.rl-row:hover .rl-title { text-decoration: underline; }
+.rl-left { display: flex; align-items: center; gap: 16px; }
+.rl-num {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--byu-navy); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; position: relative; z-index: 1;
+}
+.rl-meta { display: flex; flex-direction: column; gap: 2px; }
+.rl-step { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-600); }
+.rl-when { font-size: 16px; font-weight: 700; color: var(--byu-navy); line-height: 1.25; }
+.rl-right { display: flex; flex-direction: column; gap: 4px; }
+.rl-title { font-size: 20px; font-weight: 700; color: var(--byu-link, #1d55c4); line-height: 1.3; }
+.rl-summary { font-size: 16px; color: #5f6368; }
+.rl-foot { font-size: 13px; font-weight: 600; color: var(--gray-600); margin-top: 2px; }
+.rl-row.is-complete .roadmap-progress { color: #2e7d4f; }
+.rl-row.is-complete .rl-num { background: #2e7d4f; }
+.rl-arrow {
+  width: 30px; height: 30px; border-radius: 50%; background: #0b1f3f; color: #fff; font-size: 16px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; justify-self: end;
+}
+
+@media (max-width: 720px) {
+  .rl-row { grid-template-columns: minmax(0, 1fr) 30px; gap: 10px 14px; padding: 18px 4px 18px 0; }
+  .rl-left { grid-column: 1; }
+  .rl-right { grid-column: 1; padding-left: 60px; }
+  .rl-arrow { grid-column: 2; grid-row: 1 / span 2; }
+  .rl-item:not(:last-child)::after { top: 64px; }
+}
+/* match the boxes above the roadmap to the list and checklist style */
+.roadmap-list { max-width: none; }
+.compact-title { font-family: var(--font-body); font-weight: 700; font-size: 18px; color: var(--byu-link, #1d55c4); }
+.compact-text { color: #5f6368; }
+.compact-arrow { width: 30px; height: 30px; border-radius: 50%; background: #0b1f3f; color: #fff; font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Roadmap pages without a checklist (Resources, Other Circumstances) */
+.rm-layout-wide { grid-template-columns: minmax(0, 1fr); }
+.rm-layout-wide .rm-main { position: static; }
+.rm-layout-wide .rm-panels:empty { display: none; }
+.rm-main .rich-text h2 { font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--byu-navy); margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--gray-200); }
+.rm-main .rich-text > h2:first-child { margin-top: 0; }
+
+/* Resource directory */
+.resource-jump { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0 0 18px; margin-bottom: 8px; border-bottom: 1px solid var(--gray-200); }
+.resource-jump a { font-size: 14px; font-weight: 600; color: var(--byu-link, #1d55c4); }
+.resource-group { margin: 28px 0 0; scroll-margin-top: 20px; }
+.resource-group-title { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--byu-navy); margin: 0 0 12px; }
+.resource-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px 24px; }
+.resource-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.resource-list .byu-pill { font-size: 16px; padding: 6px 6px 6px 18px; gap: 16px; }
+.resource-list .byu-pill-arrow { width: 24px; height: 24px; font-size: 13px; }
+.resource-uses { font-size: 13px; color: var(--gray-600); padding-left: 18px; }
+.resource-uses a { color: var(--gray-600); }
+
+/* Office cards on Other Circumstances */
+.rm-main .promo-compact { margin-bottom: 8px; }
+.rm-main .promo-compact { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); margin-bottom: 36px; gap: 16px; }
+.rm-main .compact-card { padding: 16px 18px; }
+.rm-main .compact-title { font-size: 17px; }
+.rm-main .compact-text { font-size: 14.5px; }
+.compact-card { align-content: center; }
+
+/* Resource directory v2: title, explanation, where/when */
+.resource-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 32px; }
+.resource-item { padding: 14px 0; border-bottom: 1px solid var(--gray-100); display: block; }
+.resource-title { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--byu-link, #1d55c4); text-decoration: none; }
+.resource-title:hover { text-decoration: underline; }
+.resource-title .byu-pill-arrow { width: 20px; height: 20px; font-size: 11px; }
+.resource-about { margin: 4px 0 0; font-size: 15px; color: #5f6368; line-height: 1.5; }
+.resource-meta { margin: 6px 0 0; font-size: 13px; color: var(--byu-navy); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.resource-meta strong { font-weight: 700; }
+
+/* ==========================================================
+   Home page: full-width roadmap box + four boxes below
+   ========================================================== */
+.home-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.home-card { border: 1px solid var(--gray-200); background: #fff; transition: box-shadow 0.15s ease, transform 0.15s ease; }
+.home-card:hover { box-shadow: 0 8px 22px rgba(0, 46, 93, 0.14); transform: translateY(-2px); }
+.home-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+.home-media { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; }
+.home-body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; flex: 1; }
+.home-title { font-weight: 700; font-size: 22px; color: var(--byu-link, #1d55c4); line-height: 1.25; }
+.home-text { font-size: 16px; color: #5f6368; line-height: 1.55; }
+.home-cta { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--byu-navy); }
+.home-card:hover .home-title { text-decoration: underline; }
+
+.home-feature { grid-column: 1 / -1; background: var(--byu-navy); border-color: var(--byu-navy); }
+.home-feature .home-link { flex-direction: row; }
+.home-feature .home-media { width: 46%; aspect-ratio: auto; min-height: 260px; }
+.home-feature .home-body { padding: 36px 40px; justify-content: center; }
+.home-feature .home-title { color: #fff; font-family: var(--font-head); font-weight: 400; font-size: 36px; }
+.home-feature .home-text { color: #d6e2f0; font-size: 18px; }
+.home-feature .home-cta { color: #fff; font-size: 16px; }
+.home-feature .byu-pill-arrow { background: #fff; color: var(--byu-navy); }
+
+@media (max-width: 760px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-feature .home-link { flex-direction: column; }
+  .home-feature .home-media { width: 100%; min-height: 0; aspect-ratio: 16 / 8; }
+  .home-feature .home-body { padding: 24px; }
+  .home-feature .home-title { font-size: 28px; }
+}
+/* compact cards on regular pages */
+.page-body .promo-compact { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 36px; }
+.page-body .compact-card { padding: 16px 18px; }
+.page-body .rich-text h2 { margin-top: 8px; }
+
+/* ==========================================================
+   Major finder (Internships / Research / Careers)
+   ========================================================== */
+.finder { max-width: 900px; }
+.finder-steps { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 16px; }
+.finder-step { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; color: var(--byu-navy); font-weight: 600; }
+.finder-step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--byu-navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.finder-search { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.finder-search span { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); }
+.finder-search input { font: inherit; font-size: 17px; padding: 12px 14px; border: 1.5px solid var(--check-border, #8a8f96); border-radius: 4px; max-width: 520px; }
+.finder-search input:focus { outline: 3px solid var(--pill-border, #f4c542); outline-offset: 1px; border-color: var(--byu-navy); }
+.finder-empty { color: var(--gray-600); font-style: italic; }
+.finder-colleges { border-top: 1px solid var(--gray-200); }
+.finder-college { border-bottom: 1px solid var(--gray-200); }
+.finder-college[hidden] { display: none; }
+.finder-college summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 16px 4px; font-weight: 700; font-size: 17px; color: var(--byu-link, #1d55c4);
+}
+.finder-college summary::-webkit-details-marker { display: none; }
+.finder-college summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--byu-royal); margin-left: 4px; }
+.finder-college[open] summary::after { content: "−"; }
+.finder-college summary:hover .finder-college-name { text-decoration: underline; }
+.finder-count { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--gray-600); }
+.finder-body { padding: 0 4px 18px; }
+.finder-shared { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 15px; color: #5f6368; margin: 0 0 12px; }
+.finder-shared .byu-pill { font-size: 15px; padding: 5px 5px 5px 16px; gap: 14px; }
+.finder-shared .byu-pill-arrow { width: 22px; height: 22px; font-size: 12px; }
+.finder-majors { list-style: none; margin: 0; padding: 0; }
+.finder-major { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--gray-100); }
+.finder-major[hidden] { display: none; }
+.finder-major-name { font-weight: 600; color: var(--byu-navy); }
+.finder-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--byu-link, #1d55c4); text-decoration: none; text-align: right; }
+.finder-link:hover { text-decoration: underline; }
+.finder-link .byu-pill-arrow { width: 20px; height: 20px; font-size: 11px; flex: none; }
+.finder-advise { font-size: 14px; color: var(--gray-600); margin: 12px 0 0; }
+@media (max-width: 640px) {
+  .finder-major { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .finder-link { text-align: left; }
+}
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) { grid-column: 1 / -1; }
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-link { flex-direction: row; }
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-media { width: 40%; aspect-ratio: auto; min-height: 200px; }
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-body { justify-content: center; padding: 28px 32px; }
+@media (max-width: 760px) {
+  .home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-link { flex-direction: column; }
+  .home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-media { width: 100%; min-height: 0; aspect-ratio: 16 / 7; }
+}
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-cta, .home-feature .home-cta { margin-top: 8px; }
+
+/* Home v2: roadmap full width, then smaller boxes 3 per row (6-column grid, each box spans 2) */
+.home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.home-grid > .home-card { grid-column: span 2; }
+.home-grid > .home-feature { grid-column: 1 / -1; }
+/* undo the old "last box spans the row" rule */
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) { grid-column: span 2; }
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-link { flex-direction: column; }
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-media { width: 100%; min-height: 0; aspect-ratio: 16 / 7; }
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-body { justify-content: flex-start; padding: 18px 20px 20px; }
+.home-grid > .home-card:not(.home-feature):last-child:nth-child(even) .home-cta { margin-top: auto; }
+/* if the last row has only two boxes, center them */
+.home-grid > .home-card:not(.home-feature):nth-child(3n+2):nth-last-child(2) { grid-column: 2 / span 2; }
+.home-grid > .home-card:not(.home-feature):nth-child(3n+2):nth-last-child(2) + .home-card { grid-column: 4 / span 2; }
+/* if it has one, center it */
+.home-grid > .home-card:not(.home-feature):nth-child(3n+2):last-child { grid-column: 3 / span 2; }
+/* smaller boxes */
+.home-card:not(.home-feature) .home-media { aspect-ratio: 16 / 7; }
+.home-card:not(.home-feature) .home-body { padding: 18px 20px 20px; gap: 6px; }
+.home-card:not(.home-feature) .home-title { font-size: 19px; }
+.home-card:not(.home-feature) .home-text { font-size: 15px; }
+.home-card:not(.home-feature) .home-cta { font-size: 14px; }
+
+@media (max-width: 980px) {
+  .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-grid > .home-card,
+  .home-grid > .home-card:not(.home-feature):nth-child(3n+2):nth-last-child(2),
+  .home-grid > .home-card:not(.home-feature):nth-child(3n+2):nth-last-child(2) + .home-card,
+  .home-grid > .home-card:not(.home-feature):nth-child(3n+2):last-child,
+  .home-grid > .home-card:not(.home-feature):last-child:nth-child(even) { grid-column: span 1; }
+  .home-grid > .home-feature { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Collapsible "every semester" section in the roadmap checklist */
+.tree-repeat { margin-top: 10px; border: 1px solid var(--gray-200); border-radius: 4px; background: var(--gray-50); }
+.tree-repeat > summary {
+  list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 12px 38px; position: relative;
+}
+.tree-repeat > summary::-webkit-details-marker { display: none; }
+.tree-repeat > summary::before { content: "+"; position: absolute; left: 14px; top: 10px; font-size: 20px; color: var(--byu-royal); }
+.tree-repeat[open] > summary::before { content: "−"; }
+.tree-repeat-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--byu-navy); }
+.tree-repeat-count { font-size: 13px; color: var(--gray-600); }
+.tree-repeat[open] { background: #fff; }
+.tree-repeat .tree-branch { padding: 0 14px; }
+.tree-repeat .tree-branch-title { font-size: 12px; color: var(--gray-600); }
+
+/* First-gen tips: quote style, used in task panels and on regular pages */
+.first-gen-tip, .rich-text blockquote {
+  margin: 0 0 22px; padding: 14px 18px 14px 20px; background: #fffbea; border-left: 4px solid #f4c542;
+  font-style: normal; color: #3d3a2e; max-width: 680px; border-radius: 0 4px 4px 0;
+}
+.panel-tip, .first-gen-tip { margin-left: 44px; }
+.tip-label, .rich-text blockquote strong:first-child {
+  display: block; margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6d00;
+}
+.first-gen-tip p { margin: 0; font-size: 16px; line-height: 1.6; }
+.first-gen-tip p + p { margin-top: 4px; }
+.rich-text blockquote p { margin: 0; }
+@media (max-width: 820px) { .first-gen-tip { margin-left: 0; } }
+
+/* Finder: "All majors" rows and campus-wide block */
+.finder-shared { display: none; }
+.finder-all { background: #fffbea; margin: 0 -10px; padding: 12px 10px; border-top: 0; border-radius: 4px; }
+.finder-all .finder-major-name { display: flex; flex-direction: column; gap: 2px; }
+.finder-covers { font-size: 13px; font-weight: 400; color: var(--gray-600); max-width: 520px; line-height: 1.4; }
+.finder-wide { margin: 0 0 18px; padding: 14px 16px 6px; border: 1px solid var(--gray-200); border-radius: 4px; }
+.finder-wide[hidden] { display: none; }
+.finder-wide-title { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--byu-navy); }
+.finder-wide .finder-all { margin: 0 0 8px; }
+
+
+/* Home v3: roadmap banner above the grid, five boxes below */
+.roadmap-banner { display: flex; background: var(--byu-navy); color: #fff; margin: 8px 0 44px; box-shadow: 0 10px 28px rgba(0, 46, 93, 0.22); }
+.rb-media { width: 42%; min-height: 320px; object-fit: cover; display: block; }
+.rb-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 36px 40px; }
+.rb-eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #a9c7e8; }
+.rb-title { margin: 0; font-family: var(--font-head); font-weight: 400; font-size: 40px; line-height: 1.15; color: #fff; }
+.rb-text { margin: 0; font-size: 18px; line-height: 1.55; color: #d6e2f0; }
+.rb-steps { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rb-steps a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }
+.rb-steps a:hover { background: rgba(255, 255, 255, 0.12); }
+.rb-num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--byu-navy); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.rb-btn { align-self: flex-start; margin-top: 6px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 14px 12px 22px; border-radius: 999px; background: #fff; color: var(--byu-navy); font-size: 17px; font-weight: 700; text-decoration: none; }
+.rb-btn:hover { background: #e6eef7; color: var(--byu-navy); }
+.rb-btn .byu-pill-arrow { background: var(--byu-navy); color: #fff; }
+.home-more { margin: 0 0 16px; font-family: var(--font-head); font-weight: 400; font-size: 26px; color: var(--byu-navy); }
+/* five boxes: three on top, two centered below */
+.home-grid.home-grid--more > .home-card:not(.home-feature):nth-child(4) { grid-column: 2 / span 2; }
+.home-grid.home-grid--more > .home-card:not(.home-feature):nth-child(5):last-child { grid-column: 4 / span 2; }
+@media (max-width: 980px) {
+  .home-grid.home-grid--more > .home-card:not(.home-feature):nth-child(4),
+  .home-grid.home-grid--more > .home-card:not(.home-feature):nth-child(5):last-child { grid-column: span 1; }
+}
+@media (max-width: 760px) {
+  .roadmap-banner { flex-direction: column; }
+  .rb-media { width: 100%; min-height: 0; aspect-ratio: 16 / 8; }
+  .rb-body { padding: 24px; }
+  .rb-title { font-size: 30px; }
+  .rb-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

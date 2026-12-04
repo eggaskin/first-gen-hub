@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Guide | First-Year Experience</title>
+  
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="mockup-banner" role="note">Student mockup for a GCI class project. Not an official BYU page. · <a href="porting-guide.html">Porting guide</a> · <a href="markdown-guide.html">Markdown guide</a></div>
+  <a class="skip-link" href="#maincontent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="byu-logo" href="https://byu.edu" aria-label="BYU home"><span class="byu-logo-mark">BYU</span></a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <a class="site-name" href="https://fye.byu.edu/">First-Year Experience</a>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-label">Menu</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="https://fye.byu.edu/new-student-orientation-nso">New Student Orientation</a></li>
+        <li><a href="https://fye.byu.edu/dates-deadlines">Dates &amp; Deadlines</a></li>
+        <li><a href="https://fye.byu.edu/how-to-byu">How to BYU</a></li>
+        <li><a href="https://fye.byu.edu/mentoring">Mentoring</a></li>
+        <li><a href="https://fye.byu.edu/events">Events</a></li>
+        <li><a href="https://orientation.byu.edu/">Online Orientation Modules</a></li>
+        <li><a href="index.html">First-Generation Student</a></li>
+        <li><a href="https://fye.byu.edu/parent-orientation">Parents</a></li>
+        <li><a href="https://fye.byu.edu/transfer-students">Transfer Students</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="maincontent" data-page="markdown-guide">
+    <section class="page-intro">
+      <div class="container">
+        
+        <h1>Markdown Guide</h1>
+        <p class="lede">How to write pages for this mockup. Every page is one <code>.md</code> file in <code>content/pages</code>. This page is one too, so open <code>markdown-guide.md</code> to see how it&#39;s made.</p>
+        
+      </div>
+    </section>
+    <div class="container page-body">
+      <div class="module rich-text"><h2>Front matter</h2>
+<p>The block between the <code>---</code> lines at the top of each file sets up the page.</p>
+<pre><code class="language-yaml">---
+title: First-Gen Advising        # page heading and browser tab (required)
+short_title: Advising            # shorter name for breadcrumbs (optional)
+intro: One-sentence summary.     # large intro text under the title (optional)
+parent: index                    # page this one sits under (file name, no .md)
+order: 2                         # position in the porting guide
+live_path: /first-gen-advising   # URL on the real site (defaults to /file-name)
+port: false                      # leave this page out of the porting guide
+---
+</code></pre>
+<h2>Text, headings, and links</h2>
+<pre><code class="language-md">## A section heading
+Regular paragraph with **bold**, *italics*, and a [link](https://byu.edu).
+Link to another page here by its file name: [Terms to Know](terms-to-know.md)
+</code></pre>
+<p>Links to other pages are checked when you build. A link to a page that doesn&#39;t exist shows up as a warning.</p>
+<h2>Buttons</h2>
+<p>Add <code>&quot;button&quot;</code> after the URL:</p>
+<pre><code class="language-md">[Make an Appointment](https://universityadvisement.byu.edu/make-an-appointment &quot;button&quot;)
+</code></pre>
+<p><a href="https://universityadvisement.byu.edu/make-an-appointment" class="btn">Make an Appointment</a></p>
+<h2>Checklists</h2>
+<pre><code class="language-md">- [ ] Not done yet
+- [x] Already done
+</code></pre>
+<ul>
+<li><input type="checkbox" class="task-check" data-task="markdown-guide:0"> Try clicking this box</li>
+<li><input type="checkbox" class="task-check" data-task="markdown-guide:1" checked> This one starts checked</li>
+</ul>
+<p>Boxes remember their state in your browser.</p>
+<h2>Tables</h2>
+<pre><code class="language-md">| Need | Go to |
+|---|---|
+| Advising | [University Advisement](https://universityadvisement.byu.edu/) |
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Advising</td>
+<td><a href="https://universityadvisement.byu.edu/">University Advisement</a></td>
+</tr>
+</tbody></table>
+<h2>Images</h2>
+<p>Put the file in <code>content/images</code> and use just its name, or paste a full URL for an image hosted somewhere else. An image on its own line becomes a full-width image; the text in quotes becomes the caption.</p>
+<pre><code class="language-md">![Alt text describing the image](card-meet.svg &quot;Optional caption&quot;)
+![Markdown logo](https://raw.githubusercontent.com/github/explore/main/topics/markdown/markdown.png &quot;Hosted image example&quot;)
+</code></pre>
+</div>
+      <figure class="module image-module"><img src="https://raw.githubusercontent.com/github/explore/main/topics/markdown/markdown.png" alt="Markdown logo"><figcaption>Hosted image example</figcaption></figure>
+      <div class="module rich-text"><p>Always write alt text. The build warns you when it&#39;s missing.</p>
+<h2>Callouts</h2>
+<pre><code class="language-md">:::callout Optional title
+Any markdown goes here.
+:::
+</code></pre>
+</div>
+      <aside class="module callout"><p class="callout-title">Optional title</p><p>Any markdown goes here, including <a href="https://byu.edu">links</a>.</p>
+</aside>
+      <div class="module rich-text"><h2>Accordions</h2>
+<p>Accordions written one after another become one group.</p>
+<pre><code class="language-md">:::accordion First question
+Answer text.
+:::
+
+:::accordion Second question
+Answer text.
+:::
+</code></pre>
+</div>
+      <div class="module accordion"><details><summary>First question</summary><div class="accordion-body"><p>Answer text.</p>
+</div></details><details><summary>Second question</summary><div class="accordion-body"><p>Answer text.</p>
+</div></details></div>
+      <div class="module rich-text"><h2>Cards</h2>
+<p>Cards use a list of fields. <code>link</code> can be a URL or another page&#39;s file name.</p>
+<pre><code class="language-md">:::cards
+- title: Terms to Know
+  link: terms-to-know
+  image: card-terms.svg
+  alt: A guide to college terms.
+  text: A glossary of words you&#39;ll hear in your first year.
+:::
+</code></pre>
+</div>
+      <ul class="module promo-grid"><li class="promo-card"><a class="promo-link" href="terms-to-know.html"><img class="promo-media" src="images/card-terms.svg" alt="A guide to college terms."><div class="promo-body"><h2 class="promo-title">Terms to Know</h2><p>A glossary of words you'll hear in your first year.</p></div></a></li><li class="promo-card"><a class="promo-link" href="first-gen-advising.html"><img class="promo-media" src="images/card-advising.svg" alt="A student meeting with an advisor."><div class="promo-body"><h2 class="promo-title">First-Gen Advising</h2><p>Advising and support for first-gen students.</p></div></a></li></ul>
+      <div class="module rich-text"><h2>Roadmap pages</h2>
+<p>The roadmap is built from three pieces.</p>
+<p><strong>1. The hub.</strong> One page has <code>roadmap: true</code> in its front matter. Put <code>:::timeline</code> and a closing <code>:::</code> on it, and the zigzag timeline fills itself in from every step page.</p>
+<p><strong>2. Step pages.</strong> Any page with <code>phase:</code> becomes a numbered step. These front matter fields feed the timeline and side menu:</p>
+<pre><code class="language-yaml">---
+title: First Year
+parent: roadmap
+phase: 3                       # step number
+phase_when: Semesters 1–2      # small label on the timeline card
+summary: Find your people...   # text on the timeline card
+image: phase-3.svg             # lead image
+image_alt: First-year students talking together on campus.
+---
+</code></pre>
+<p>On step pages, tasks appear as a tree on the left (each <code>:::tasks</code> block is a branch) and the selected task opens in the main area. Pages under the hub without <code>phase:</code> (like Every Semester) show up at the end of the step bar.</p>
+<p><strong>3. Task lists.</strong> These follow BYU Enrollment Services&#39; checklist style. Numbers continue across sections on a page, the way BYU&#39;s checklists do. <code>category</code> must be a key from <code>task_categories</code> in <code>site.config.yml</code>; it drives the topic tabs under the header and the tags on each task.</p>
+<pre><code class="language-md">:::tasks Semester 1
+- title: Find the TA lab for your hardest class
+  when: First month
+  category: classes
+  text: Short description. **Markdown** and [links](https://byu.edu) work here.
+  links:
+    - { title: TA Labs, link: &quot;https://enrollment.byu.edu/ta-labs&quot; }
+    - { title: Terms to Know, link: terms-to-know }
+:::
+</code></pre>
+<p>Add <code>compact</code> after <code>:::cards</code> for small link boxes without images, like the two at the top of the roadmap.</p>
+</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-columns">
+        <div class="footer-col">
+          <h2>Contact</h2>
+          <p>Office of First-Year Experience<br>Brigham Young University<br>2014 JKB<br>Provo, UT 84602</p>
+          <p><a href="tel:8014228176">801-422-8176</a><br><a href="mailto:fye@byu.edu">fye@byu.edu</a></p>
+          <p>Monday–Friday, 8:00 a.m.–5:00 p.m.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Helpful Links</h2>
+          <ul><li><a href="https://home.byu.edu/home/">BYU Home Page</a></li><li><a href="http://iss.byu.edu/">International Student Services</a></li><li><a href="http://titleix.byu.edu/">Title IX Policy</a></li><li><a href="https://enrollment.byu.edu/departing-missionary-checklist">Mission Deferments</a></li><li><a href="http://ymessage.byu.edu/">Send a YMessage</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h2>Related Services</h2>
+          <ul><li><a href="http://catalog.byu.edu/">Undergraduate Catalog</a></li><li><a href="https://enrollment.byu.edu/">Enrollment Services</a></li><li><a href="http://financialaid.byu.edu/">Financial Aid</a></li><li><a href="http://registrar.byu.edu/">Registrar</a></li></ul>
+        </div>
+    </div>
+    <div class="footer-university">
+      <div class="container">
+        <a class="footer-wordmark" href="https://byu.edu">Brigham Young University</a>
+        <p>Provo, UT 84602, USA | 801-422-4636 | © 2026 All Rights Reserved</p>
+        <p><a href="https://privacy.byu.edu/">Privacy Notice</a> · <a href="https://privacy.byu.edu/cookie-prefs">Cookie Preferences</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+  
+</body>
+</html>
